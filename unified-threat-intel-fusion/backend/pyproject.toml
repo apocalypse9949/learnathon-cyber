@@ -1,0 +1,32 @@
+[project]
+name = "unified-threat-intel-fusion"
+version = "0.1.0"
+description = "Unified Threat Intelligence & SIEM Fusion Backend"
+authors = [{name = "Antigravity", email = "antigravity@example.com"}]
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.1.0",
+    "requests>=2.31.0",
+    "networkx>=3.2.1",
+    "pytest>=8.0.0",
+    "httpx>=0.26.0"
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = []
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = [
+    "app/tests",
+]
+python_files = "test_*.py"

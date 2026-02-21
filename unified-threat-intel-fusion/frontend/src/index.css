@@ -1,0 +1,203 @@
+:root {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Inter', monospace;
+  /* Tech feel */
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  box-sizing: border-box;
+
+  /* Cyberpunk / Ops Center Palette */
+  --bg-primary: #050509;
+  /* Deepest Void */
+  --bg-secondary: #0a0f18;
+  /* Dark Panel */
+  --bg-tertiary: #111625;
+  /* Lighter Panel */
+  --bg-glass: rgba(16, 20, 35, 0.7);
+  /* Glass effect */
+
+  --text-primary: #e0f2fe;
+  /* Ice White */
+  --text-secondary: #94a3b8;
+  /* Muted Blue-Grey */
+  --text-dim: #475569;
+  /* Dark Grey */
+
+  /* Neon Accents */
+  --accent-cyan: #00f3ff;
+  /* Cyber Cyan */
+  --accent-pink: #ff0055;
+  /* Neon Pink */
+  --accent-green: #00ff9d;
+  /* Matrix Green */
+  --accent-yellow: #fcee0a;
+  /* Warning Yellow */
+
+  --border-color: #1e293b;
+  --border-glow: rgba(0, 243, 255, 0.2);
+
+  /* Status Colors (Neonized) */
+  --danger-color: #ff0055;
+  --warning-color: #fcee0a;
+  --success-color: #00ff9d;
+  --info-color: #00f3ff;
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+
+  /* Background Mesh/Grid */
+  background-image: linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  /* Center vertically if content is short, but usually full screen */
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+  /* App feels like a native console */
+}
+
+a {
+  font-weight: 500;
+  color: var(--accent-cyan);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--text-primary);
+  text-shadow: 0 0 8px var(--accent-cyan);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Orbitron', 'Inter', sans-serif;
+  /* Futuristic Header Font if available, else Inter */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+button {
+  border: 1px solid var(--accent-cyan);
+  background: rgba(0, 243, 255, 0.1);
+  color: var(--accent-cyan);
+  padding: 0.6em 1.2em;
+  font-family: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 5px rgba(0, 243, 255, 0.1);
+}
+
+button:hover {
+  background: var(--accent-cyan);
+  color: var(--bg-primary);
+  box-shadow: 0 0 15px var(--accent-cyan);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Loading/Scanline effect overlay (optional) */
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  opacity: 0.3;
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(500px);
+  }
+}
+
+/* --- Responsive Grid --- */
+.dashboard-grid {
+  display: grid;
+  gap: 10px;
+  flex-grow: 1;
+  overflow: hidden;
+  min-width: 0;
+
+  /* 
+   * minmax(0, Xfr) ensures columns CAN shrink.
+   * The side columns take ~1fr each, center takes ~2fr.
+   * This keeps everything proportional and inside the viewport.
+   */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.2fr);
+}
+
+/* Ensure all direct grid children can shrink */
+.dashboard-grid>* {
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 400px auto;
+    overflow-y: auto;
+  }
+
+  body {
+    overflow-y: auto;
+  }
+}
